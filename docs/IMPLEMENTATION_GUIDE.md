@@ -43,6 +43,7 @@ Claude-Test/
 **API Endpoints Available:**
 ```
 POST   /api/auth/register
+POST   /api/auth/staff          (admin only)
 POST   /api/auth/login
 POST   /api/auth/logout
 POST   /api/auth/refresh-token
@@ -500,7 +501,7 @@ npm run dev
 
 1. **Register a new user**
    - Go to http://localhost:5173/register
-   - Create an account with customer role
+   - Sign-up always creates a customer; see [ACCOUNTS.md](ACCOUNTS.md) for the first admin and staff
 
 2. **Login**
    - Use your credentials to login
