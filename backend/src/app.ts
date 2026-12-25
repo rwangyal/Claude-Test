@@ -9,6 +9,8 @@ import logger from './utils/logger';
 import { errorHandler, notFound } from './middleware/errorHandler';
 
 import authRoutes from './routes/authRoutes';
+import bookingRoutes from './routes/bookingRoutes';
+import slotRoutes from './routes/slotRoutes';
 
 const createApp = (): Application => {
   const app = express();
@@ -52,7 +54,7 @@ const createApp = (): Application => {
 
   app.use(limiter);
 
-  app.get('/health', (req, res) => {
+  app.get('/health', (_req, res) => {
     res.json({
       success: true,
       data: {
@@ -64,7 +66,7 @@ const createApp = (): Application => {
     });
   });
 
-  app.get(`${config.apiPrefix}/`, (req, res) => {
+  app.get(`${config.apiPrefix}/`, (_req, res) => {
     res.json({
       success: true,
       message: 'WFS Shuttle Booking API',
@@ -74,6 +76,8 @@ const createApp = (): Application => {
   });
 
   app.use(`${config.apiPrefix}/auth`, authRoutes);
+  app.use(`${config.apiPrefix}/slots`, slotRoutes);
+  app.use(`${config.apiPrefix}/bookings`, bookingRoutes);
 
   app.use(notFound);
 

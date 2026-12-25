@@ -43,10 +43,17 @@ Claude-Test/
 **API Endpoints Available:**
 ```
 POST   /api/auth/register
+POST   /api/auth/staff          (admin only)
 POST   /api/auth/login
 POST   /api/auth/logout
 POST   /api/auth/refresh-token
 GET    /api/auth/profile
+GET    /api/slots                        # ?from=YYYY-MM-DD&to=YYYY-MM-DD
+POST   /api/bookings/quote
+POST   /api/bookings
+GET    /api/bookings                     # ?page=1&limit=10&status=confirmed
+GET    /api/bookings/:bookingId
+POST   /api/bookings/:bookingId/cancel
 GET    /health
 ```
 
@@ -108,9 +115,9 @@ GET    /health
 - Login page (fully functional)
 - Register page (fully functional)
 - Dashboard (layout complete, needs data integration)
-- Booking page (placeholder)
+- Booking page (fully functional)
 - Tracking page (placeholder)
-- Booking history page (placeholder)
+- Booking history page (fully functional)
 
 ### 5. DevOps ✅
 
@@ -130,52 +137,52 @@ GET    /health
 **Backend Tasks:**
 - [ ] Create time slot controller and service
 - [ ] Implement time slot creation/management endpoints
-- [ ] Build capacity calculation logic
-- [ ] Add slot status update based on bookings
-- [ ] Implement availability query with date range
+- [x] Build capacity calculation logic
+- [x] Add slot status update based on bookings
+- [x] Implement availability query with date range
 
 **Frontend Tasks:**
-- [ ] Build calendar component for date selection
-- [ ] Create time slot selector with availability indicators
-- [ ] Show capacity remaining for each slot
+- [x] Build calendar component for date selection
+- [x] Create time slot selector with availability indicators
+- [x] Show capacity remaining for each slot
 - [ ] Add loading states and error handling
 
 **Estimated Time:** 1 week
 
 #### 2.2 Booking System
 **Backend Tasks:**
-- [ ] Create booking controller and service
-- [ ] Implement booking creation with validation
-- [ ] Build multi-shipment support
-- [ ] Add booking confirmation logic
-- [ ] Implement booking cancellation with 10-hour policy
+- [x] Create booking controller and service
+- [x] Implement booking creation with validation
+- [x] Build multi-shipment support
+- [x] Add booking confirmation logic
+- [x] Implement booking cancellation with 10-hour policy
 - [ ] Create booking update/edit endpoints
-- [ ] Add booking history query with pagination
+- [x] Add booking history query with pagination
 
 **Frontend Tasks:**
-- [ ] Build multi-step booking form
-- [ ] Create shipment input component (repeatable)
-- [ ] Add weight/volume validation
-- [ ] Build booking review/summary screen
-- [ ] Create booking confirmation page
-- [ ] Build booking history table with filters
-- [ ] Add booking details modal
-- [ ] Implement cancellation confirmation dialog
+- [x] Build multi-step booking form
+- [x] Create shipment input component (repeatable)
+- [x] Add weight/volume validation
+- [x] Build booking review/summary screen
+- [x] Create booking confirmation page
+- [x] Build booking history table with filters
+- [x] Add booking details modal
+- [x] Implement cancellation confirmation dialog
 
 **Estimated Time:** 2 weeks
 
 #### 2.3 Pricing Engine
 **Backend Tasks:**
-- [ ] Create pricing service
-- [ ] Implement volume-based tier calculation
-- [ ] Add multi-shipment discount logic
+- [x] Create pricing service
+- [x] Implement volume-based tier calculation
+- [x] Add multi-shipment discount logic
 - [ ] Build VIP customer pricing
-- [ ] Create tax calculation
-- [ ] Add pricing preview endpoint
+- [x] Create tax calculation
+- [x] Add pricing preview endpoint
 
 **Frontend Tasks:**
 - [ ] Build real-time price calculator
-- [ ] Show price breakdown (subtotal, tax, discount)
+- [x] Show price breakdown (subtotal, tax, discount)
 - [ ] Add pricing tooltip explanations
 
 **Estimated Time:** 3-4 days
@@ -494,7 +501,7 @@ npm run dev
 
 1. **Register a new user**
    - Go to http://localhost:5173/register
-   - Create an account with customer role
+   - Sign-up always creates a customer; see [ACCOUNTS.md](ACCOUNTS.md) for the first admin and staff
 
 2. **Login**
    - Use your credentials to login

@@ -11,8 +11,12 @@ export interface RegisterData {
   first_name: string;
   last_name: string;
   phone?: string;
-  role?: UserRole;
-  company_id?: string;
+}
+
+export type StaffRole = Exclude<UserRole, UserRole.CUSTOMER>;
+
+export interface CreateStaffData extends RegisterData {
+  role: StaffRole;
 }
 
 export interface LoginData {
@@ -31,7 +35,30 @@ export interface AuthResponse {
 }
 
 class AuthService {
+  // Public sign-up: always a customer with no company, whatever the caller sent.
   async register(data: RegisterData): Promise<AuthResponse> {
+    const user = await this.createUser(data, UserRole.CUSTOMER);
+    const tokens = await this.generateTokens(user);
+
+    await this.saveRefreshToken(user.user_id, tokens.refreshToken);
+
+    const { password_hash: _, ...userWithoutPassword } = user;
+
+    return {
+      user: userWithoutPassword,
+      tokens,
+    };
+  }
+
+  // Callers must restrict this to admins.
+  async createStaff(data: CreateStaffData): Promise<Omit<User, 'password_hash'>> {
+    const user = await this.createUser(data, data.role);
+    const { password_hash: _, ...userWithoutPassword } = user;
+
+    return userWithoutPassword;
+  }
+
+  private async createUser(data: RegisterData, role: UserRole): Promise<User> {
     const passwordValidation = validatePassword(data.password);
     if (!passwordValidation.valid) {
       throw new ValidationError('Invalid password', {
@@ -50,12 +77,11 @@ class AuthService {
 
     const password_hash = await hashPassword(data.password);
     const user_id = uuidv4();
-    const role = data.role || UserRole.CUSTOMER;
 
     const result = await db.query<User>(
       `INSERT INTO users (
-        user_id, email, password_hash, role, first_name, last_name, phone, company_id
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        user_id, email, password_hash, role, first_name, last_name, phone
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *`,
       [
         user_id,
@@ -65,21 +91,10 @@ class AuthService {
         data.first_name,
         data.last_name,
         data.phone,
-        data.company_id,
       ]
     );
 
-    const user = result.rows[0];
-    const tokens = await this.generateTokens(user);
-
-    await this.saveRefreshToken(user.user_id, tokens.refreshToken);
-
-    const { password_hash: _, ...userWithoutPassword } = user;
-
-    return {
-      user: userWithoutPassword,
-      tokens,
-    };
+    return result.rows[0];
   }
 
   async login(data: LoginData): Promise<AuthResponse> {
