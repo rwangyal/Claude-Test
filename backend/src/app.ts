@@ -52,7 +52,7 @@ const createApp = (): Application => {
 
   app.use(limiter);
 
-  app.get('/health', (req, res) => {
+  app.get('/health', (_req, res) => {
     res.json({
       success: true,
       data: {
@@ -64,7 +64,7 @@ const createApp = (): Application => {
     });
   });
 
-  app.get(`${config.apiPrefix}/`, (req, res) => {
+  app.get(`${config.apiPrefix}/`, (_req, res) => {
     res.json({
       success: true,
       message: 'WFS Shuttle Booking API',

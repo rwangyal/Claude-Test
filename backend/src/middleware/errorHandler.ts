@@ -44,7 +44,7 @@ export const errorHandler = (
   err: Error | AppError,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void => {
   if (err instanceof AppError) {
     logger.warn('Application error:', {
@@ -89,7 +89,7 @@ export const asyncHandler = (
   };
 };
 
-export const notFound = (req: Request, res: Response): void => {
+export const notFound = (_req: Request, res: Response): void => {
   res.status(404).json({
     success: false,
     error: 'Route not found',
