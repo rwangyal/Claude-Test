@@ -18,6 +18,22 @@ export const register = asyncHandler(async (req: Request, res: Response) => {
   });
 });
 
+export const createStaff = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const user = await authService.createStaff(req.body);
+
+  logger.info('Staff account created:', {
+    user_id: user.user_id,
+    role: user.role,
+    created_by: req.user?.user_id,
+  });
+
+  res.status(201).json({
+    success: true,
+    data: { user },
+    message: 'Staff account created',
+  });
+});
+
 export const login = asyncHandler(async (req: Request, res: Response) => {
   logger.info('User login attempt:', { email: req.body.email });
 

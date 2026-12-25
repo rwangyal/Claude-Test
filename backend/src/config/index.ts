@@ -1,5 +1,8 @@
 import dotenv from 'dotenv';
 import path from 'path';
+import type { SignOptions } from 'jsonwebtoken';
+
+type TokenLifetime = NonNullable<SignOptions['expiresIn']>;
 
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 
@@ -15,9 +18,9 @@ interface Config {
   };
   jwt: {
     secret: string;
-    expiresIn: string;
+    expiresIn: TokenLifetime;
     refreshSecret: string;
-    refreshExpiresIn: string;
+    refreshExpiresIn: TokenLifetime;
   };
   cors: {
     origin: string;
@@ -83,9 +86,9 @@ const config: Config = {
 
   jwt: {
     secret: process.env.JWT_SECRET || 'dev_jwt_secret',
-    expiresIn: process.env.JWT_EXPIRES_IN || '15m',
+    expiresIn: (process.env.JWT_EXPIRES_IN || '15m') as TokenLifetime,
     refreshSecret: process.env.REFRESH_TOKEN_SECRET || 'dev_refresh_secret',
-    refreshExpiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN || '30d',
+    refreshExpiresIn: (process.env.REFRESH_TOKEN_EXPIRES_IN || '30d') as TokenLifetime,
   },
 
   cors: {
