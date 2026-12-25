@@ -47,6 +47,10 @@ jobs:
       working-directory: ./backend
       run: npm run build
 
+    - name: Test
+      working-directory: ./backend
+      run: npm test
+
   frontend-test:
     runs-on: ubuntu-latest
 

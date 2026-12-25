@@ -51,6 +51,8 @@ docker-compose ps
 3. Click "Create account"
 4. You'll be automatically logged in
 
+Sign-up creates customer accounts only. To create the first admin and staff accounts, see [ACCOUNTS.md](ACCOUNTS.md).
+
 ### 6. Explore the Dashboard
 
 - View your dashboard
