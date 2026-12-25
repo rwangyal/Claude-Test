@@ -65,7 +65,7 @@ export const authorize = (...allowedRoles: UserRole[]) => {
 
 export const optionalAuth = (
   req: AuthRequest,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ): void => {
   try {
