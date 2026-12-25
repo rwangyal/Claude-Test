@@ -106,7 +106,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <div
         className={`fixed inset-y-0 left-0 z-40 w-64 transform bg-white shadow-lg transition-transform duration-300 lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:static lg:z-0`}
+        }`}
       >
         <div className="flex h-full flex-col">
           <div className="hidden lg:flex h-16 items-center border-b px-6">

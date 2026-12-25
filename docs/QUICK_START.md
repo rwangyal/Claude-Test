@@ -29,6 +29,9 @@ docker-compose up -d
 # Initialize database
 docker exec -i wfs-shuttle-db psql -U wfs_user -d wfs_shuttle < database/schema.sql
 
+# Create sample time slots for the next 14 days
+(cd backend && npm install && npm run db:seed)
+
 # Check if services are running
 docker-compose ps
 ```
@@ -55,7 +58,7 @@ docker-compose ps
 
 - View your dashboard
 - Navigate through the sidebar
-- Check out placeholder pages for upcoming features
+- Book a pickup, then view or cancel it under My Bookings
 
 ## Alternative: Manual Setup
 
@@ -69,6 +72,9 @@ cp .env.example .env
 # Set up PostgreSQL database
 createdb wfs_shuttle
 psql -d wfs_shuttle -f ../database/schema.sql
+
+# Create sample time slots for the next 14 days (or: npm run db:seed -- 30)
+npm run db:seed
 
 # Start server
 npm run dev
@@ -122,6 +128,19 @@ pg_isready
 
 # Check connection string in backend/.env
 DATABASE_URL=postgresql://user:password@localhost:5432/wfs_shuttle
+```
+
+## Running the Backend Tests
+
+The tests rebuild a separate database from `database/schema.sql` on every run.
+
+```bash
+createdb -h localhost -U wfs_user wfs_shuttle_test
+cd backend
+npm test
+
+# To use another database, whose name must contain "test":
+TEST_DATABASE_URL=postgresql://user:password@localhost:5432/my_test_db npm test
 ```
 
 ## Development Tips
